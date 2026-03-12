@@ -1,0 +1,344 @@
+{% load static %}
+<header id="header" class="header d-flex align-items-center fixed-top bg-light">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+        <a href="{%url 'Index' %}" class="logo d-flex align-items-center me-auto">
+            <img src="" alt="">
+            <!-- <h3 class="sitename" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--color-primary);">COVENANT HOUSE</h3> -->
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav id="navmenu" class="navmenu d-none d-xl-block">
+            <ul>
+                <li class="nav-item">
+                    <a class="nav-link" href="{%url 'Index' %}">Home</a>
+                </li>
+                {% for item in header_menu_items %}
+                {% if item.has_children %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="dropdown{{ item.id }}" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        {{ item.title }}
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="dropdown{{ item.id }}">
+                        {% for child in item.children %}
+                        {% if child.has_children %}
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="#">
+                                {{ child.title }}
+                            </a>
+                            <ul class="dropdown-menu">
+                                {% for subchild in child.children %}
+                                {% if subchild.has_children %}
+                                <li class="dropdown-submenu">
+                                    <a class="dropdown-item dropdown-toggle" href="#">
+                                        {{ subchild.title }}
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        {% for subsubchild in subchild.children %}
+                                        <li>
+                                            <a class="dropdown-item" href="{{ subsubchild.computed_url }}" {% if subsubchild.target_blank %}target="_blank" {% endif %}>
+                                                
+                                                {{ subsubchild.title }}
+                                            </a>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </li>
+                                {% else %}
+                                <li>
+                                    <a class="dropdown-item" href="{{ subchild.computed_url }}" {% if subchild.target_blank %}target="_blank" {% endif %}>
+                                        
+                                        {{ subchild.title }}
+                                    </a>
+                                </li>
+                                {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </li>
+                        {% else %}
+                        <li>
+                            <a class="dropdown-item" href="{{ child.computed_url }}" {% if child.target_blank %}target="_blank" {% endif %}>
+                                
+                                {{ child.title }}
+                            </a>
+                        </li>
+                        {% endif %}
+                        {% endfor %}
+                    </ul>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ item.computed_url }}" {% if item.target_blank %}target="_blank" {% endif %}>
+                        
+                        {{ item.title }}
+                    </a>
+                </li>
+                {% endif %}
+                {% endfor %}
+            </ul>
+        </nav>
+
+        <!-- Mobile Nav Toggle -->
+        <button class="mobile-nav-toggle d-xl-none border-0 bg-transparent p-0" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#mobileOffcanvas" aria-controls="mobileOffcanvas">
+            <i class="bi bi-list fs-1 text-dark"></i>
+        </button>
+
+        <!-- Mobile Offcanvas Menu -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileOffcanvas"
+            aria-labelledby="mobileOffcanvasLabel">
+            <div class="offcanvas-header border-bottom">
+                <div class="d-flex align-items-center">
+                    <a href="{%url 'Index' %}" class="logo d-flex align-items-center me-auto">
+                        <img src="" alt="">
+                        <!-- <h3 class="sitename" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--color-primary);">COVENANT HOUSE</h3> -->
+                    </a>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <nav class="navmenu-mobile">
+                    <ul class="list-unstyled m-0 p-0">
+                        <li class="nav-item mb-2 border-bottom">
+                            <a class="nav-link text-dark fw-bold py-3" href="{%url 'Index' %}">Home</a>
+                        </li>
+                        {% for item in header_menu_items %}
+                        {% if item.has_children %}
+                        <li class="nav-item dropdown mb-2 border-bottom">
+                            <a class="nav-link dropdown-toggle text-dark fw-bold py-3 d-flex justify-content-between align-items-center"
+                                href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                {{ item.title }}
+                            </a>
+                            <ul class="dropdown-menu border-0 shadow-none ps-3 w-100 position-relative">
+                                {% for child in item.children %}
+                                {% if child.has_children %}
+                                <li class="dropdown-submenu mb-2">
+                                    <a class="dropdown-item dropdown-toggle text-dark py-2 d-flex justify-content-between align-items-center"
+                                        href="#" data-bs-toggle="dropdown">
+                                        {{ child.title }}
+                                    </a>
+                                    <ul class="dropdown-menu border-0 shadow-none ps-3 w-100 position-relative">
+                                        {% for subchild in child.children %}
+                                        {% if subchild.has_children %}
+                                        <li class="dropdown-submenu mb-1">
+                                            <a class="dropdown-item dropdown-toggle text-dark py-1" href="#">
+                                                {{ subchild.title }}
+                                            </a>
+                                        </li>
+                                        {% else %}
+                                        <li class="mb-1">
+                                            <a class="dropdown-item text-secondary py-1"
+                                                href="{{ subchild.computed_url }}" {% if subchild.target_blank %}target="_blank" {% endif %}>
+                                                
+
+                                                {{ subchild.title }}
+                                            </a>
+                                        </li>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                </li>
+                                {% else %}
+                                <li class="mb-2">
+                                    <a class="dropdown-item text-secondary py-2" href="{{ child.computed_url }}" {% if child.target_blank %}target="_blank" {% endif %}>
+
+                                        {{ child.title }}
+                                    </a>
+                                </li>
+                                {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </li>
+                        {% else %}
+                        <li class="nav-item mb-2 border-bottom">
+                            <a class="nav-link text-dark fw-bold py-3" href="{{ item.computed_url }}" {% if item.target_blank %}target="_blank" {% endif %} >
+                                
+
+                                {{ item.title }}
+                            </a>
+                        </li>
+                        {% endif %}
+                        {% endfor %}
+
+                        <li class="nav-item mt-4">
+                            <a class="btn btn-primary w-100 rounded-pill py-3 fw-bold" href="{% url 'Contact' %}">Contact Us</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <a class="btn-getstarted" href="{% url 'Contact' %}">Contact Us</a>
+
+    </div>
+</header>
+
+
+<!-- Donate Modal -->
+<div class="modal fade" id="donateModal" tabindex="-1" aria-labelledby="donateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="donateModalLabel" style="color: var(--heading-color);">Donate to
+                    Covenant House</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body pt-0">
+                <div class="donation-section p-3 p-md-4 rounded-4 mt-2" style="border: none; background: transparent;">
+                    <div class="row justify-content-center g-4">
+                        <!-- QR Code Column -->
+                        <div class="col-md-5 text-center">
+                            <div class="qr-container p-3 bg-white rounded-4 shadow-sm d-inline-block">
+                                <img src="{% static 'assets/img/upi_qr_with_logo.png' %}" alt="UPI QR Code"
+                                    class="img-fluid" style="max-width: 250px;">
+                                <p class="mt-2 mb-0 fw-bold text-dark">Scan QR Code to Donate</p>
+                                <p class="small text-muted mb-0">Support us using any UPI App</p>
+                            </div>
+                        </div>
+
+                        <!-- Details Column -->
+                        <div class="col-md-7">
+                            <div
+                                class="bank-details-box p-4 rounded-4 bg-light shadow-sm h-100 position-relative overflow-hidden">
+                                <div class="accent-line"></div>
+                                <h4 class="mb-4"
+                                    style="font-family: 'Rajdhani', sans-serif; color: var(--heading-color); font-weight: 700;">
+                                    Bank Account Details
+                                </h4>
+
+                                <div class="detail-row mb-3 d-flex align-items-center">
+                                    <div class="icon-box me-3 text-primary fs-4">
+                                        <i class="bi bi-bank"></i>
+                                    </div>
+                                    <div>
+                                        <span
+                                            class="detail-label d-block small text-secondary text-uppercase ls-1">Account
+                                            Number</span>
+                                        <span class="detail-value fs-5 fw-bold"
+                                            style="color: var(--nav-hover-color);">10240001971559</span>
+                                    </div>
+                                </div>
+
+                                <div class="detail-row mb-3 d-flex align-items-center">
+                                    <div class="icon-box me-3 text-primary fs-4">
+                                        <i class="bi bi-building"></i>
+                                    </div>
+                                    <div>
+                                        <span class="detail-label d-block small text-secondary text-uppercase ls-1">IFSC
+                                            Code</span>
+                                        <span class="detail-value fs-5 fw-bold text-dark">ESMF0001124</span>
+                                    </div>
+                                </div>
+
+                                <div class="detail-row d-flex align-items-center mt-4 pt-3 border-top">
+                                    <div class="icon-box me-3 text-success fs-4">
+                                        <i class="bi bi-qr-code-scan"></i>
+                                    </div>
+                                    <div>
+                                        <span class="detail-label d-block small text-secondary text-uppercase ls-1">UPI
+                                            ID</span>
+                                        <span class="detail-value fw-bold"
+                                            style="color: var(--accent-color);font-size: small !important;">getepay.esafbank757186@icici</span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4">
+                                    <span class="badge bg-white text-secondary border">
+                                        <i class="bi bi-patch-check-fill text-success me-1"></i> 80G Tax Exemption
+                                        Eligible
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Enhanced JavaScript for nested dropdowns
+    document.addEventListener('DOMContentLoaded', function () {
+        // Hide hamburger when offcanvas opens, show when closes
+        var mobileOffcanvas = document.getElementById('mobileOffcanvas');
+        var mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+
+        if (mobileOffcanvas && mobileNavToggle) {
+            // Event: Fires immediately when the offcanvas STARTS to open
+            mobileOffcanvas.addEventListener('show.bs.offcanvas', function () {
+                mobileNavToggle.style.visibility = 'hidden';
+            });
+
+            // Event: Fires ONLY after the offcanvas has COMPLETELY closed (animation finished)
+            // This prevents the hamburger from overlapping with the close button during the transition
+            mobileOffcanvas.addEventListener('hidden.bs.offcanvas', function () {
+                mobileNavToggle.style.visibility = 'visible';
+            });
+            
+            // Initial Check: Ensure button state matches offcanvas state on page load
+            if (mobileOffcanvas.classList.contains('show')) {
+                 mobileNavToggle.style.visibility = 'hidden';
+            } else {
+                 mobileNavToggle.style.visibility = 'visible';
+            }
+        }
+
+        // Handle submenu clicks on mobile
+        if (window.innerWidth <= 991) {
+            document.querySelectorAll('.dropdown-submenu > a').forEach(function (element) {
+                element.addEventListener('click', function (e) {
+                    // Only prevent default if it has a submenu
+                    if (this.nextElementSibling && this.nextElementSibling.classList.contains('dropdown-menu')) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        var parentLi = this.parentElement;
+                        var submenu = this.nextElementSibling;
+
+                        // Toggle show class
+                        if (submenu.style.display === 'block') {
+                            submenu.style.display = 'none';
+                        } else {
+                            submenu.style.display = 'block';
+                        }
+                    }
+                });
+            });
+        }
+
+        // Smooth scroll for anchor links & Close Offcanvas
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href !== '#!') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Close mobile offcanvas if open
+                        const mobileOffcanvasEl = document.getElementById('mobileOffcanvas');
+                        if (mobileOffcanvasEl && mobileOffcanvasEl.classList.contains('show')) {
+                            const mobileOffcanvas = bootstrap.Offcanvas.getInstance(mobileOffcanvasEl);
+                            if (mobileOffcanvas) {
+                                mobileOffcanvas.hide();
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 991) {
+            // Reset specific mobile styles if needed
+        }
+    });
+</script>

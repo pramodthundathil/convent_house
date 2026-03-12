@@ -1,0 +1,140 @@
+{% extends 'woody/base.html' %}
+{% load static %}
+
+{% block title %}{{ blog.blogtitle }} - Covenant House{% endblock %}
+
+{% block content %}
+<style>
+    .blog-header {
+        background: linear-gradient(rgba(53, 53, 53, .7), rgba(53, 53, 53, .7)), url("{% if blog.image %}{{ blog.image.url }}{% else %}{% static 'woody/img/carousel-1.jpg' %}{% endif %}") center center no-repeat;
+        background-size: cover;
+    }
+
+    .section-title {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 10px;
+    }
+
+    .section-title::before {
+        content: "";
+        position: absolute;
+        width: 45px;
+        height: 3px;
+        bottom: 0;
+        left: 50%;
+        margin-left: -25px;
+        background: var(--primary);
+    }
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        bottom: -0.5px;
+        left: 50%;
+        margin-left: 25px;
+        background: var(--primary);
+        border-radius: 50%;
+    }
+
+    .blog-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #444;
+    }
+
+    .blog-content h1, .blog-content h2, .blog-content h3, .blog-content h4 {
+        color: #222;
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+
+    .blog-content p {
+        margin-bottom: 1.5rem;
+    }
+
+    .blog-img-container {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 45px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+    }
+
+    .blog-meta-sticky {
+        position: sticky;
+        top: 120px;
+    }
+
+    .recent-posts-card {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 25px;
+        border-left: 5px solid var(--primary);
+    }
+</style>
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 mb-4 blog-header">
+    <div class="container py-4">
+        <h1 class="display-5 text-white mb-2 animated slideInDown">{{ blog.blogtitle }}</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'Index' %}">Home</a></li>
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'Blogs' %}">Blogs</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Details</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Blog Detail Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="blog-img-container">
+                    <img class="img-fluid w-100" src="{{ blog.image.url }}" alt="{{ blog.blogtitle }}">
+                </div>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="d-flex align-items-center me-4">
+                        <i class="fa fa-calendar-alt text-primary me-2"></i>
+                        <span>{{ blog.date_added|date:"F d, Y" }}</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fa fa-user text-primary me-2"></i>
+                        <span>By Admin</span>
+                    </div>
+                </div>
+                <h1 class="mb-4 section-title text-start">{{ blog.blogtitle }}</h1>
+                <div class="blog-content">
+                    {% if blog.body %}
+                        {{ blog.body|safe }}
+                    {% else %}
+                        <p>{{ blog.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="col-lg-4 wow fadeInRight" data-wow-delay="0.5s">
+                <div class="blog-meta-sticky">
+                    <div class="recent-posts-card mb-4">
+                        <h4 class="mb-4">Quick Contact</h4>
+                        <p>Need more information about our services or projects? Contact our experts today.</p>
+                        <a href="{% url 'Contact' %}" class="btn btn-primary py-2 px-4">Contact Us</a>
+                    </div>
+                    
+                    <div class="p-4 bg-light rounded">
+                        <h4 class="mb-4">Professional Expertise</h4>
+                        <p class="mb-0">Covenant House is a leading provider of structural steel, industrial fabrication, and precast concrete solutions across the UAE.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Blog Detail End -->
+{% endblock %}

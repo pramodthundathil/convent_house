@@ -1,0 +1,291 @@
+{% extends "woody/base.html" %}
+{% load static %}
+
+{% block title %}{{ page.browser_title|default:page.title }} - Covenant House{% endblock %}
+
+{% block content %}
+<style>
+    .page-header {
+        background: linear-gradient(rgba(53, 53, 53, .7), rgba(53, 53, 53, .7)), url('{% if page.media %}{{ page.media.file_path.url }}{% else %}{% static "woody/img/carousel-1.jpg" %}{% endif %}') center center no-repeat;
+        background-size: cover;
+    }
+
+    .section-title {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px;
+    }
+
+    .section-title::before {
+        content: "";
+        position: absolute;
+        width: 45px;
+        height: 3px;
+        bottom: 0;
+        left: 50%;
+        margin-left: -25px;
+        background: var(--primary);
+    }
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        bottom: -0.5px;
+        left: 50%;
+        margin-left: 25px;
+        background: var(--primary);
+        border-radius: 50%;
+    }
+
+    .content-area {
+        padding: 60px 0;
+        background: #fff;
+    }
+
+    .page-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #444;
+    }
+
+    .masonry-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .masonry-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+    }
+
+    .masonry-item:hover {
+        transform: translateY(-5px);
+    }
+
+    .masonry-item img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .video-play-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .masonry-item:hover .video-play-overlay {
+        opacity: 1;
+    }
+
+    .video-play-overlay i {
+        font-size: 3rem;
+        color: white;
+    }
+
+    .gallery-caption {
+        padding: 10px;
+        background: #fff;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #666;
+    }
+</style>
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 mb-5 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container py-4">
+        <h1 class="display-3 text-white mb-2 animated slideInDown">{{ page.title }}</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'Index' %}">Home</a></li>
+                {% if page.parent_id %}
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'page_detail' slug=page.parent_id.code %}">{{ page.parent_id.title }}</a></li>
+                {% endif %}
+                <li class="breadcrumb-item text-white active" aria-current="page">{{ page.title }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Content Section -->
+<section class="content-area">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Apply Button (Top) -->
+                {% if page.apply_button_top %}
+                <div class="bg-light p-4 rounded text-center mb-5 border-start border-primary border-5">
+                    <h3>Start Your Journey With Us</h3>
+                    <p class="mb-3">Take the first step towards making a difference.</p>
+                    <a href="{% url 'Careers' %}" class="btn btn-primary py-2 px-5">Apply Now</a>
+                </div>
+                {% endif %}
+
+                <!-- Main Body Content -->
+                <div class="page-content mb-5">
+                    {% if page.description %}
+                    {{ page.description|safe }}
+                    {% else %}
+                    <p class="text-center text-muted">Content coming soon...</p>
+                    {% endif %}
+                </div>
+
+                <!-- Gallery Section -->
+                {% if page.gallery_images.all or page.gallery_videos.all or architecture or interior or ongoingworks or other %}
+                <div class="mt-3 pt-4 border-top">
+                    <div class="text-center mb-5">
+                        <h5 class="text-primary text-uppercase fw-bold mb-2">Visual Showcase</h5>
+                        <h2 class="display-5 section-title">Gallery</h2>
+                    </div>
+
+                    {% if architecture or interior or ongoingworks or other %}
+                    <!-- Categorized Gallery (Tabs) -->
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-12 text-center wow fadeInUp" data-wow-delay="0.1s">
+                            <ul class="nav nav-pills d-inline-flex justify-content-center border-bottom mb-5">
+                                <li class="nav-item">
+                                    <a class="nav-link active" data-bs-toggle="pill" href="#tab-all">All</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="pill" href="#tab-arch">Architecture</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="pill" href="#tab-interior">Interior</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="pill" href="#tab-ongoing">Ongoing</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <style>
+                        .nav-pills .nav-link { color: #555; font-weight: 600; border-radius: 0; padding: 12px 25px; transition: .3s; border-bottom: 3px solid transparent; }
+                        .nav-pills .nav-link.active { background: transparent; color: var(--primary); border-color: var(--primary); }
+                        .gallery-item { position: relative; overflow: hidden; border-radius: 10px; height: 250px; }
+                        .gallery-overlay { position: absolute; display: flex; align-items: center; justify-content: center; width: 0; height: 0; bottom: 0; left: 50%; background: rgba(53, 53, 53, .7); transition: .5s; opacity: 0; }
+                        .gallery-item:hover .gallery-overlay { width: 100%; height: 100%; left: 0; opacity: 1; }
+                        .gallery-overlay i { color: #fff; font-size: 2rem; }
+                    </style>
+
+                    <div class="tab-content">
+                        <div id="tab-all" class="tab-pane fade show p-0 active">
+                            <div class="row g-4">
+                                {% for image in architecture %}{% include "partials/_gallery_item.html" with item=image %}{% endfor %}
+                                {% for image in interior %}{% include "partials/_gallery_item.html" with item=image %}{% endfor %}
+                                {% for image in ongoingworks %}{% include "partials/_gallery_item.html" with item=image %}{% endfor %}
+                                {% for image in other %}{% include "partials/_gallery_item.html" with item=image %}{% endfor %}
+                            </div>
+                        </div>
+                        <div id="tab-arch" class="tab-pane fade p-0">
+                            <div class="row g-4">{% for image in architecture %}{% include "partials/_gallery_item.html" with item=image %}{% endfor %}</div>
+                        </div>
+                        <div id="tab-interior" class="tab-pane fade p-0">
+                            <div class="row g-4">{% for image in interior %}{% include "partials/_gallery_item.html" with item=image %}{% endfor %}</div>
+                        </div>
+                        <div id="tab-ongoing" class="tab-pane fade p-0">
+                            <div class="row g-4">{% for image in ongoingworks %}{% include "partials/_gallery_item.html" with item=image %}{% endfor %}</div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <!-- Standard Masonry Gallery for Generic Pages -->
+                    <style>
+                        .masonry-item { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: .5s; }
+                        .masonry-item img { width: 100%; height: 250px; object-fit: cover; }
+                        .gallery-overlay { position: absolute; display: flex; align-items: center; justify-content: center; width: 0; height: 0; bottom: 0; left: 50%; background: rgba(53, 53, 53, .7); transition: .5s; opacity: 0; }
+                        .masonry-item:hover .gallery-overlay { width: 100%; height: 100%; left: 0; opacity: 1; }
+                        .gallery-overlay i { color: #fff; font-size: 2rem; }
+                    </style>
+                    <div class="row g-4">
+                        {% for image in page.gallery_images.all %}
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="masonry-item">
+                                <a href="{{ image.file_path.url }}" class="glightbox" data-gallery="page-gallery">
+                                    <img src="{{ image.file_path.url }}" alt="{{ image.title }}">
+                                    <div class="gallery-overlay"><i class="fa fa-eye"></i></div>
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        {% for video in page.gallery_videos.all %}
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="masonry-item">
+                                <a href="{% if video.youtube_url %}{{ video.youtube_url }}{% else %}{{ video.file_path.url }}{% endif %}" class="glightbox" data-gallery="page-video">
+                                    {% if video.youtube_id %}
+                                    <img src="https://img.youtube.com/vi/{{ video.youtube_id }}/mqdefault.jpg" alt="Video">
+                                    {% else %}
+                                    <div class="bg-dark d-flex align-items-center justify-content-center" style="height: 250px;"><i class="fa fa-play text-white fa-2x"></i></div>
+                                    {% endif %}
+                                    <div class="gallery-overlay"><i class="fa fa-play"></i></div>
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <!-- Apply Button (Bottom) -->
+                {% if page.apply_button_bottom %}
+                <div class="bg-primary p-4 rounded text-center mt-5 text-white">
+                    <h3>Ready to Get Involved?</h3>
+                    <p class="text-white mb-3">Join us in creating a brighter future.</p>
+                    <a href="{% url 'Careers' %}" class="btn btn-light py-2 px-5">Get Started</a>
+                </div>
+                {% endif %}
+
+                <!-- Related/Child Pages -->
+                {% if child_pages %}
+                <div class="mt-5 pt-5 border-top">
+                    <h3 class="text-center mb-4">Explore More</h3>
+                    <div class="row g-4">
+                        {% for child in child_pages %}
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ child.title }}</h5>
+                                    <p class="card-text small text-muted">{{ child.meta_description|truncatewords:15 }}</p>
+                                    <a href="{% url 'page_detail' slug=child.code %}" class="btn btn-sm btn-outline-primary">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Include GLightbox CSS/JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const lightbox = GLightbox({
+            selector: '.glightbox',
+            touchNavigation: true,
+            loop: true
+        });
+    });
+</script>
+{% endblock %}

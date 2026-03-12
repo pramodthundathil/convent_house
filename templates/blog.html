@@ -1,0 +1,167 @@
+{% extends 'woody/base.html' %}
+{% load static %}
+
+{% block title %}Latest Insights - Covenant House{% endblock %}
+
+{% block content %}
+<style>
+    .blog-header {
+        background: linear-gradient(rgba(53, 53, 53, .7), rgba(53, 53, 53, .7)), url("{% static 'woody/img/carousel-1.jpg' %}") center center no-repeat;
+        background-size: cover;
+    }
+
+    .section-title {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 10px;
+    }
+
+    .section-title::before {
+        content: "";
+        position: absolute;
+        width: 45px;
+        height: 3px;
+        bottom: 0;
+        left: 50%;
+        margin-left: -25px;
+        background: var(--primary);
+    }
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        bottom: -0.5px;
+        left: 50%;
+        margin-left: 25px;
+        background: var(--primary);
+        border-radius: 50%;
+    }
+
+    .blog-item {
+        transition: .5s;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 0 45px rgba(0, 0, 0, .08);
+    }
+
+    .blog-item:hover {
+        margin-top: -10px;
+    }
+
+    .blog-img {
+        position: relative;
+        overflow: hidden;
+        height: 250px;
+    }
+
+    .blog-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .5s;
+    }
+
+    .blog-item:hover .blog-img img {
+        transform: scale(1.1);
+    }
+
+    .blog-overlay {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 0;
+        height: 0;
+        bottom: 0;
+        left: 50%;
+        background: rgba(53, 53, 53, .7);
+        transition: .5s;
+        opacity: 0;
+    }
+
+    .blog-item:hover .blog-overlay {
+        width: 100%;
+        height: 100%;
+        left: 0;
+        opacity: 1;
+    }
+
+    .blog-overlay i {
+        color: #fff;
+        font-size: 2rem;
+    }
+
+    .blog-content {
+        padding: 25px;
+        border-top: 5px solid transparent;
+        transition: .5s;
+    }
+
+    .blog-item:hover .blog-content {
+        border-top-color: var(--primary);
+    }
+
+    .blog-text {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 mb-4 blog-header">
+    <div class="container py-4">
+        <h1 class="display-3 text-white mb-2 animated slideInDown">Our Blogs</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'Index' %}">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Blogs</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Blog Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h5 class="text-primary fw-bold text-uppercase mb-2">Our Insights</h5>
+            <h1 class="display-5 section-title mb-4">Latest From Our Blog</h1>
+        </div>
+        <div class="row g-4">
+            {% for item in blogs %}
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="blog-item">
+                    <div class="blog-img">
+                        <img src="{{ item.image.url }}" alt="{{ item.blogtitle }}">
+                        <div class="blog-overlay">
+                            <a class="btn btn-square btn-outline-light" href="{% url 'BlogSingle' item.id %}"><i class="fa fa-link"></i></a>
+                        </div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="d-flex align-items-center mb-3">
+                            <small class="text-primary me-3"><i class="fa fa-calendar-alt me-2"></i>{{ item.date_added|date:"F d, Y" }}</small>
+                            <small class="text-secondary"><i class="fa fa-user me-2"></i>Admin</small>
+                        </div>
+                        <h4 class="mb-3">{{ item.blogtitle }}</h4>
+                        <p class="blog-text mb-4">{{ item.description }}</p>
+                        <a class="fw-medium" href="{% url 'BlogSingle' item.id %}">Read More<i class="fa fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <h3 class="text-muted">No blog posts available at the moment.</h3>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Blog End -->
+{% endblock %}

@@ -1,0 +1,203 @@
+{% extends 'woody/base.html' %}
+{% load static %}
+
+{% block title %}{{ project.project_title }} - Covenant House{% endblock %}
+
+{% block content %}
+<style>
+    .project-header {
+        background: linear-gradient(rgba(53, 53, 53, .7), rgba(53, 53, 53, .7)), url("{% if project.primary_image %}{{ project.primary_image.url }}{% else %}{% static 'woody/img/carousel-3.jpg' %}{% endif %}") center center no-repeat;
+        background-size: cover;
+    }
+</style>
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 mb-4 project-header">
+    <div class="container py-4">
+        <h1 class="display-3 text-white mb-2 animated slideInDown">Project Details</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'Index' %}">Home</a></li>
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'Projects_' %}">Projects</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">{{ project.project_title }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+
+<!-- Project Content Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <!-- Project Heading Top -->
+        <div class="section-title text-center mb-5">
+            <h1 class="display-5 mb-2">{{ project.project_title }}</h1>
+            {% if project.project_category %}
+            <p class="text-primary fw-medium mb-0">{{ project.project_category }}</p>
+            {% endif %}
+        </div>
+
+        <div class="row g-5">
+            <!-- Left Column: Project Description -->
+            <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="about-text">
+                    {% if project.project_subname %}
+                    <h4 class="mb-4">{{ project.project_subname }}</h4>
+                    {% endif %}
+
+                    <div class="project-description fs-5" style="line-height: 1.8; color: #444;">
+                        {% if project.project_description %}
+                        {{ project.project_description|safe }}
+                        {% else %}
+                        <p class="text-muted">Detailed project description will be updated soon. We ensure high-quality standards in all our construction and fabrication works.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Image -> Gallery -> Quick Info -->
+            <div class="col-lg-5 wow fadeIn" data-wow-delay="0.5s">
+                <!-- 1. Primary Image -->
+                <div class="position-relative bg-white border rounded p-2 shadow-sm mb-4" style="min-height: 250px; display: flex; align-items: center; justify-content: center;">
+                    {% if project.primary_image %}
+                    <img class="img-fluid w-100" src="{{ project.primary_image.url }}" style="max-height: 400px; object-fit: contain;" alt="{{ project.project_title }}">
+                    {% else %}
+                    <div class="bg-light d-flex align-items-center justify-content-center w-100 h-100" style="min-height: 250px;">
+                        <i class="fa fa-image fa-4x text-secondary"></i>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- 2. Project Gallery -->
+                {% if project.gallery_images.all %}
+                <div class="sidebar-gallery mb-4">
+                    <h5 class="mb-3 border-bottom pb-2">Photo Gallery</h5>
+                    <div class="row g-2">
+                        {% for image in project.gallery_images.all %}
+                        <div class="col-4">
+                            <div class="gallery-item rounded overflow-hidden">
+                                {% if image.file_path %}
+                                <img class="img-fluid w-100 h-100" src="{{ image.file_path.url }}" style="object-fit: cover; height: 80px;" alt="{{ image.name }}">
+                                <a href="{{ image.file_path.url }}" class="glightbox gallery-overlay" data-gallery="project-gallery">
+                                    <i class="fa fa-eye"></i>
+                                </a>
+                                {% elif image.youtube_url %}
+                                <img class="img-fluid w-100 h-100" src="https://img.youtube.com/vi/{{ image.youtube_id }}/0.jpg" style="object-fit: cover; height: 80px;" alt="{{ image.name }}">
+                                <a href="{{ image.youtube_url }}" class="glightbox gallery-overlay" data-gallery="project-gallery">
+                                    <i class="fa fa-play text-white"></i>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- 3. Project Quick Info -->
+                <div class="bg-light rounded p-4">
+                    <h5 class="mb-4 border-bottom pb-2">Project Details</h5>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white rounded-circle shadow-sm" style="width: 40px; height: 40px;">
+                            <i class="fa fa-calendar-alt text-primary small"></i>
+                        </div>
+                        <div class="ms-3">
+                            <p class="fw-medium mb-0 text-muted small">Date</p>
+                            <h6 class="mb-0 text-dark">{{ project.created_at|date:"M Y"|default:"Recent" }}</h6>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white rounded-circle shadow-sm" style="width: 40px; height: 40px;">
+                            <i class="fa fa-map-marker-alt text-primary small"></i>
+                        </div>
+                        <div class="ms-3">
+                            <p class="fw-medium mb-0 text-muted small">Location</p>
+                            <h6 class="mb-0 text-dark">Sharjah, UAE</h6>
+                        </div>
+                    </div>
+                    <a href="{% url 'Contact' %}" class="btn btn-primary w-100 py-3">Inquire for Similar Project</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Project Content End -->
+
+<style>
+    .project-description ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    .project-description ul li {
+        position: relative;
+        padding-left: 30px;
+        margin-bottom: 15px;
+    }
+    .project-description ul li::before {
+        content: "\f00c";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        position: absolute;
+        left: 0;
+        top: 5px;
+        color: var(--primary);
+    }
+    
+    /* Modern Gallery Overlays for Project Detail */
+    .gallery-item {
+        position: relative;
+        overflow: hidden;
+        height: 80px;
+    }
+    
+    .gallery-item img {
+        transition: .5s;
+    }
+    
+    .gallery-item:hover img {
+        transform: scale(1.1);
+    }
+    
+    .gallery-overlay {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 0;
+        height: 0;
+        bottom: 0;
+        left: 50%;
+        background: rgba(53, 53, 53, .7);
+        transition: .5s;
+        opacity: 0;
+        text-decoration: none;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+        width: 100%;
+        height: 100%;
+        left: 0;
+        opacity: 1;
+    }
+    
+    .gallery-overlay i {
+        color: #fff;
+        font-size: 1.2rem;
+    }
+</style>
+
+<!-- GLightbox -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const lightbox = GLightbox({
+            selector: '.glightbox',
+            touchNavigation: true,
+            loop: true
+        });
+    });
+</script>
+{% endblock %}

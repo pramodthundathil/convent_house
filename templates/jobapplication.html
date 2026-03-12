@@ -1,0 +1,203 @@
+{% extends 'woody/base.html' %}
+{% load static %}
+
+{% block title %}Apply for {{ item.title }} - Covenant House{% endblock %}
+
+{% block content %}
+<style>
+    .job-header {
+        background: linear-gradient(rgba(53, 53, 53, .7), rgba(53, 53, 53, .7)), url('{% static "woody/img/carousel-2.jpg" %}') center center no-repeat;
+        background-size: cover;
+    }
+
+    .section-title {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px;
+    }
+
+    .section-title::before {
+        content: "";
+        position: absolute;
+        width: 45px;
+        height: 3px;
+        bottom: 0;
+        left: 0;
+        background: var(--primary);
+    }
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        bottom: -0.5px;
+        left: 50px;
+        background: var(--primary);
+        border-radius: 50%;
+    }
+
+    .app-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 0 45px rgba(0, 0, 0, .08);
+        overflow: hidden;
+    }
+
+    .job-info-card {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 25px;
+        border-left: 5px solid var(--primary);
+        height: 100%;
+    }
+
+    .form-floating > label {
+        padding-left: 1.25rem;
+    }
+    
+    .btn-submit {
+        transition: .5s;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+</style>
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 mb-4 job-header">
+    <div class="container py-4">
+        <h1 class="display-3 text-white mb-2 animated slideInDown">Apply Now</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'Index' %}">Home</a></li>
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'Careers' %}">Careers</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">{{ item.title }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Application Section Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Left Column: Job Info -->
+            <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="job-info-card">
+                    <h5 class="text-primary fw-bold text-uppercase mb-3">Job Details</h5>
+                    <h2 class="mb-4">{{ item.title }}</h2>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="btn-square bg-white rounded-circle me-3" style="width: 45px; height: 45px;">
+                            <i class="fa fa-map-marker-alt text-primary"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-1">Location</h6>
+                            <span>{{ item.location|default:"Sharjah, UAE" }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="btn-square bg-white rounded-circle me-3" style="width: 45px; height: 45px;">
+                            <i class="fa fa-history text-primary"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-1">Experience</h6>
+                            <span>{{ item.experience }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="btn-square bg-white rounded-circle me-3" style="width: 45px; height: 45px;">
+                            <i class="fa fa-graduation-cap text-primary"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-1">Education</h6>
+                            <span>{{ item.education }}</span>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+                    
+                    <h5 class="mb-3">Job Description</h5>
+                    <p class="mb-0 text-muted" style="line-height: 1.8;">{{ item.description }}</p>
+                </div>
+            </div>
+
+            <!-- Right Column: Form -->
+            <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="app-card p-4 p-md-5">
+                    <h2 class="section-title mb-5">Application Form</h2>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" name="fname" class="form-control" id="fname" placeholder="First Name" required>
+                                    <label for="fname">First Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" name="lname" class="form-control" id="lname" placeholder="Last Name" required>
+                                    <label for="lname">Last Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="tel" name="pnum" class="form-control" id="phone" placeholder="Phone Number" required>
+                                    <label for="phone">Phone Number</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="email" name="email" class="form-control" id="email" placeholder="Email" required>
+                                    <label for="email">Email Address</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" name="edu" class="form-control" id="education" placeholder="Qualification" required>
+                                    <label for="education">Highest Qualification</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" name="experiance" class="form-control" id="experience" placeholder="Experience" required>
+                                    <label for="experience">Years of Experience</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <textarea name="address" class="form-control" style="height: 100px" id="address" placeholder="Address" required></textarea>
+                                    <label for="address">Full Address</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="resume" class="form-label text-muted small ms-2">Upload Resume (PDF/DOC)</label>
+                                    <input type="file" name="resume" class="form-control py-2" id="resume" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="portfolio" class="form-label text-muted small ms-2">Portfolio (Optional)</label>
+                                    <input type="file" name="folio" class="form-control py-2" id="portfolio">
+                                </div>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button class="btn btn-primary btn-submit w-100 py-3 rounded-pill" type="submit">Submit Your Application</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Application Section End -->
+{% endblock %}

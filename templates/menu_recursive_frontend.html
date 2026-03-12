@@ -1,0 +1,22 @@
+{% for item in items %}
+{% if item.children %}
+<li class="dropdown">
+    <a href="{% if item.menu_type == 'page' and item.pages %}{% url 'Index' %}{% if item.pages.pk %}?page={{item.pages.pk}}{% endif %}{% elif item.menu_type == 'custom' %}{{ item.url|default:'#' }}{% elif item.menu_type == 'internal' %}{{ item.url|default:'#' }}{% else %}#{% endif %}"
+        {% if item.target_blank %}target="_blank" {% endif %}>
+        <span>{{ item.title }}</span>
+        <i class="bi bi-chevron-down toggle-dropdown"></i>
+    </a>
+    <ul>
+        {% include "menu_recursive_frontend.html" with items=item.children %}
+    </ul>
+</li>
+{% else %}
+<li>
+    <a href="{% if item.menu_type == 'page' and item.pages %}{% url 'Index' %}{% if item.pages.pk %}?page={{item.pages.pk}}{% endif %}{% elif item.menu_type == 'custom' %}{{ item.url|default:'#' }}{% elif item.menu_type == 'internal' %}{{ item.url|default:'#' }}{% else %}#{% endif %}"
+        {% if item.target_blank %}target="_blank" {% endif %}
+        class="{% if request.path == item.url %}active{% endif %}">
+        {{ item.title }}
+    </a>
+</li>
+{% endif %}
+{% endfor %}

@@ -1,0 +1,228 @@
+{% extends 'woody/base.html' %}
+{% load static %}
+
+{% block title %}Gallery - Covenant House{% endblock %}
+
+{% block content %}
+<style>
+    .gallery-header {
+        background: linear-gradient(rgba(53, 53, 53, .7), rgba(53, 53, 53, .7)), url('{% static "woody/img/carousel-2.jpg" %}') center center no-repeat;
+        background-size: cover;
+    }
+
+    .section-title {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 10px;
+    }
+
+    .section-title::before {
+        content: "";
+        position: absolute;
+        width: 45px;
+        height: 3px;
+        bottom: 0;
+        left: 50%;
+        margin-left: -25px;
+        background: var(--primary);
+    }
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        bottom: -0.5px;
+        left: 50%;
+        margin-left: 25px;
+        background: var(--primary);
+        border-radius: 50%;
+    }
+
+    .nav-tabs .nav-link {
+        color: #555;
+        font-weight: 600;
+        border: none;
+        padding: 12px 25px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+    .nav-tabs .nav-link:hover {
+        color: var(--primary);
+    }
+
+    .nav-tabs .nav-link.active {
+        color: var(--primary);
+        background: transparent;
+        border-bottom: 3px solid var(--primary);
+    }
+
+    .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease;
+        height: 250px;
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-5px);
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 0;
+        height: 0;
+        bottom: 0;
+        left: 50%;
+        background: rgba(53, 53, 53, .7);
+        transition: .5s;
+        opacity: 0;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+        width: 100%;
+        height: 100%;
+        left: 0;
+        opacity: 1;
+    }
+
+    .gallery-overlay i {
+        color: #fff;
+        font-size: 2rem;
+    }
+</style>
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 mb-4 gallery-header">
+    <div class="container py-4">
+        <h1 class="display-3 text-white mb-2 animated slideInDown">Gallery</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'Index' %}">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Gallery</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Gallery Block Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <!-- Section Heading -->
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h5 class="text-primary fw-bold text-uppercase mb-2">Our Work</h5>
+            <h1 class="display-5 section-title">Visual Portfolio</h1>
+        </div>
+
+        <!-- Filter Navigation -->
+        <div class="row wow fadeInUp" data-wow-delay="0.3s">
+            <div class="col-12 text-center mb-5">
+                <ul class="nav nav-tabs border-0 justify-content-center" id="galleryTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="architecture-tab" data-bs-toggle="tab" data-bs-target="#architecture" type="button" role="tab">Architecture</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="interior-tab" data-bs-toggle="tab" data-bs-target="#interior" type="button" role="tab">Interior</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="ongoing-tab" data-bs-toggle="tab" data-bs-target="#ongoing" type="button" role="tab">Ongoing Works</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="other-tab" data-bs-toggle="tab" data-bs-target="#other" type="button" role="tab">Other</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="galleryTabContent">
+            <!-- Architecture -->
+            <div class="tab-pane fade show active" id="architecture" role="tabpanel">
+                <div class="row g-4">
+                    {% for item in architecture %}
+                    <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="gallery-item">
+                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                            <div class="gallery-overlay">
+                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-arch"><i class="fa fa-eye"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center text-muted">No images found in this category.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Interior -->
+            <div class="tab-pane fade" id="interior" role="tabpanel">
+                <div class="row g-4">
+                    {% for item in interior %}
+                    <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="gallery-item">
+                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                            <div class="gallery-overlay">
+                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-interior"><i class="fa fa-eye"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center text-muted">No images found in this category.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Ongoing -->
+            <div class="tab-pane fade" id="ongoing" role="tabpanel">
+                <div class="row g-4">
+                    {% for item in ongoingworks %}
+                    <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="gallery-item">
+                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                            <div class="gallery-overlay">
+                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-ongoing"><i class="fa fa-eye"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center text-muted">No images found in this category.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Other -->
+            <div class="tab-pane fade" id="other" role="tabpanel">
+                <div class="row g-4">
+                    {% for item in other %}
+                    <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="gallery-item">
+                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                            <div class="gallery-overlay">
+                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-other"><i class="fa fa-eye"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center text-muted">No images found in this category.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Gallery Block End -->
+{% endblock %}

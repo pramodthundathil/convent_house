@@ -1,0 +1,516 @@
+{% extends 'woody/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .section-title {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 10px;
+    }
+
+    .section-title::before {
+        content: "";
+        position: absolute;
+        width: 45px;
+        height: 3px;
+        bottom: 0;
+        left: 0;
+        background: var(--primary);
+    }
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        bottom: -0.5px;
+        left: 50px;
+        background: var(--primary);
+        border-radius: 50%;
+    }
+
+    .text-center .section-title::before {
+        left: 50%;
+        margin-left: -25px;
+    }
+
+    .text-center .section-title::after {
+        display: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Carousel Start -->
+<div class="container-fluid p-0 pb-0">
+    <div class="owl-carousel header-carousel position-relative">
+        {% for slide in pictures %}
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="{{ slide.pictures.url }}" alt="{{ slide.caption }}">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(53, 53, 53, .7);">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-lg-8 text-center">
+                            <h5 class="text-white text-uppercase mb-3 animated slideInDown">{{ slide.sub_headding }}</h5>
+                            <h1 class="display-3 text-white animated slideInDown mb-4">{{ slide.caption }}</h1>
+                            <p class="fs-5 fw-medium text-white mb-4 pb-2">Precision Engineering & Structural Steel Solutions for Industrial, Commercial and Infrastructure Projects.</p>
+                            <a href="{% url 'AboutUs' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Read More</a>
+                            <a href="{% url 'Contact' %}" class="btn btn-light py-md-3 px-md-5 animated slideInRight">Free Quote</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <!-- Fallback if no slides in DB -->
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="{% static 'woody/img/carousel-1.jpg' %}" alt="">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(53, 53, 53, .7);">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-lg-8 text-center">
+                            <h5 class="text-white text-uppercase mb-3 animated slideInDown">Welcome To Covenant House</h5>
+                            <h1 class="display-3 text-white animated slideInDown mb-4">Best Metal Const. & Fabrication Services</h1>
+                            <p class="fs-5 fw-medium text-white mb-4 pb-2">Over 5 years of expertise in Sharjah, providing top-notch structural steel and fabrication works.</p>
+                            <a href="{% url 'AboutUs' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Read More</a>
+                            <a href="{% url 'Contact' %}" class="btn btn-light py-md-3 px-md-5 animated slideInRight">Free Quote</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<!-- Carousel End -->
+
+
+<!-- Feature Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.1s">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <div class="d-flex align-items-center justify-content-center bg-light" style="width: 60px; height: 60px;">
+                        <i class="fa fa-user-check fa-2x text-primary"></i>
+                    </div>
+                    <h1 class="display-1 text-light mb-0">01</h1>
+                </div>
+                <h5>Expert Engineers</h5>
+            </div>
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <div class="d-flex align-items-center justify-content-center bg-light" style="width: 60px; height: 60px;">
+                        <i class="fa fa-check fa-2x text-primary"></i>
+                    </div>
+                    <h1 class="display-1 text-light mb-0">02</h1>
+                </div>
+                <h5>Quality Execution</h5>
+            </div>
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <div class="d-flex align-items-center justify-content-center bg-light" style="width: 60px; height: 60px;">
+                        <i class="fa fa-drafting-compass fa-2x text-primary"></i>
+                    </div>
+                    <h1 class="display-1 text-light mb-0">03</h1>
+                </div>
+                <h5>Custom Solutions</h5>
+            </div>
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.7s">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <div class="d-flex align-items-center justify-content-center bg-light" style="width: 60px; height: 60px;">
+                        <i class="fa fa-headphones fa-2x text-primary"></i>
+                    </div>
+                    <h1 class="display-1 text-light mb-0">04</h1>
+                </div>
+                <h5>24/7 Support</h5>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Feature End -->
+
+
+<!-- About Start -->
+<div class="container-fluid bg-light overflow-hidden my-4 px-lg-0">
+    <div class="container about px-lg-0">
+        <div class="row g-0 mx-lg-0">
+            <div class="col-lg-6 ps-lg-0" style="min-height: 300px;">
+                <div class="position-relative h-100">
+                    <img class="position-absolute img-fluid w-100 h-100" src="{% static 'woody/img/about.jpg' %}" style="object-fit: cover;" alt="">
+                </div>
+            </div>
+            <div class="col-lg-6 about-text py-4 wow fadeIn" data-wow-delay="0.5s">
+                <div class="p-lg-4 pe-lg-0">
+                    <div class="text-start mb-4">
+                        <h5 class="text-primary fw-bold text-uppercase mb-2">About Us</h5>
+                        <h1 class="display-5 section-title">Who We Are</h1>
+                    </div>
+                    <p class="mb-4 pb-2">Covenant House Metal Const. Ind. LLC SP is a Sharjah-based leader in metal construction and industrial fabrication. With over 5 years of dedicated service, we specialize in high-quality custom steel fabrication for industrial, commercial, and infrastructure projects.</p>
+                    <div class="row g-4 mb-4 pb-2">
+                        <div class="col-sm-6 wow fadeIn" data-wow-delay="0.1s">
+                            <div class="d-flex align-items-center">
+                                <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white" style="width: 60px; height: 60px;">
+                                    <i class="fa fa-users fa-2x text-primary"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h2 class="text-primary mb-1" >150</h2>
+                                    <p class="fw-medium mb-0">Happy Clients</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 wow fadeIn" data-wow-delay="0.3s">
+                            <div class="d-flex align-items-center">
+                                <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white" style="width: 60px; height: 60px;">
+                                    <i class="fa fa-check fa-2x text-primary"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h2 class="text-primary mb-1" data-toggle="counter-up">450</h2>
+                                    <p class="fw-medium mb-0">Projects Done</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{% url 'AboutUs' %}" class="btn btn-primary py-3 px-5">Explore More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+
+
+<!-- Quality Note End -->
+<!-- Industries We Serve Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h5 class="text-primary fw-bold text-uppercase mb-2">Our Expertise</h5>
+            <h1 class="display-5 section-title">Industries We Serve</h1>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.1s">
+                <div class="service-item border h-100 p-4 text-center" style="border-radius: 15px;">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style="width: 70px; height: 70px;">
+                        <i class="fa fa-building fa-2x text-primary"></i>
+                    </div>
+                    <h5 class="mb-0">Construction & Infrastructure</h5>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                <div class="service-item border h-100 p-4 text-center" style="border-radius: 15px;">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style="width: 70px; height: 70px;">
+                        <i class="fa fa-cogs fa-2x text-primary"></i>
+                    </div>
+                    <h5 class="mb-0">Industrial & Manufacturing</h5>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
+                <div class="service-item border h-100 p-4 text-center" style="border-radius: 15px;">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style="width: 70px; height: 70px;">
+                        <i class="fa fa-oil-can fa-2x text-primary"></i>
+                    </div>
+                    <h5 class="mb-0">Oil & Gas Support Works</h5>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.7s">
+                <div class="service-item border h-100 p-4 text-center" style="border-radius: 15px;">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-light rounded-circle mb-4" style="width: 70px; height: 70px;">
+                        <i class="fa fa-city fa-2x text-primary"></i>
+                    </div>
+                    <h5 class="mb-0">Commercial Developments</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Industries We Serve End -->
+
+
+<!-- Why Choose Us Start -->
+<div class="container-fluid bg-light overflow-hidden my-4 px-lg-0">
+    <div class="container feature px-lg-0">
+        <div class="row g-0 mx-lg-0">
+            <div class="col-lg-7 feature-text py-4 wow fadeIn" data-wow-delay="0.5s">
+                <div class="p-lg-4 ps-lg-0">
+                    <div class="text-start mb-4">
+                        <h5 class="text-primary fw-bold text-uppercase mb-2">Why Us</h5>
+                        <h1 class="display-5 section-title">Why Choose Us</h1>
+                    </div>
+                    <p class="mb-3 pb-1">We deliver precision-engineered steel solutions tailored to project requirements, ensuring compliance with international standards and on-time execution.</p>
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white" style="width: 50px; height: 50px;">
+                                    <i class="fa fa-industry text-primary"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <p class="mb-1 small text-muted">In-house</p>
+                                    <h6 class="mb-0">Fabrication</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white" style="width: 50px; height: 50px;">
+                                    <i class="fa fa-cubes text-primary"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <p class="mb-1 small text-muted">Concrete</p>
+                                    <h6 class="mb-0">Manufacturing</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white" style="width: 50px; height: 50px;">
+                                    <i class="fa fa-tools text-primary"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <p class="mb-1 small text-muted">Design &</p>
+                                    <h6 class="mb-0">Build Capability</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white" style="width: 50px; height: 50px;">
+                                    <i class="fa fa-calendar-check text-primary"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <p class="mb-1 small text-muted">On-time</p>
+                                    <h6 class="mb-0">Execution</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex align-items-center">
+                                <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white" style="width: 50px; height: 50px;">
+                                    <i class="fa fa-user-shield text-primary"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <p class="mb-1 small text-muted">Quality Assurance</p>
+                                    <h6 class="mb-0">& Site Support</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 pe-lg-0" style="min-height: 300px;">
+                <div class="position-relative h-100">
+                    <img class="position-absolute img-fluid w-100 h-100" src="{% static 'woody/img/feature.jpg' %}" style="object-fit: cover;" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Why Choose Us End -->
+
+
+<!-- Objectives Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h5 class="text-primary fw-bold text-uppercase mb-2">Our Goals</h5>
+            <h1 class="display-5 section-title">Our Objectives</h1>
+        </div>
+        <div class="row g-4">
+            <div class="col-12 wow fadeInUp" data-wow-delay="0.1s">
+                <p class="text-center mb-5 fs-5">Our objective is to achieve total customer satisfaction by:</p>
+            </div>
+            <div class="col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="d-flex align-items-start mb-4">
+                    <div class="btn-square bg-light rounded-circle text-primary me-3 flex-shrink-0">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <div>
+                        <h5>Quality Manufacturing</h5>
+                        <p class="mb-0">Producing high-quality fabricated and machined components that meet client specifications and international standards.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start mb-4">
+                    <div class="btn-square bg-light rounded-circle text-primary me-3 flex-shrink-0">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <div>
+                        <h5>Advanced Technology</h5>
+                        <p class="mb-0">Utilizing advanced CNC machinery, calibrated tools, and modern fabrication equipment.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start mb-4">
+                    <div class="btn-square bg-light rounded-circle text-primary me-3 flex-shrink-0">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <div>
+                        <h5>Rigorous Inspection</h5>
+                        <p class="mb-0">Implementing rigorous inspection and quality assurance at every stage — from raw material to final delivery.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="d-flex align-items-start mb-4">
+                    <div class="btn-square bg-light rounded-circle text-primary me-3 flex-shrink-0">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <div>
+                        <h5>Structural Integrity</h5>
+                        <p class="mb-0">Ensuring structural integrity, dimensional accuracy, and superior finish in every product.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start mb-4">
+                    <div class="btn-square bg-light rounded-circle text-primary me-3 flex-shrink-0">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <div>
+                        <h5>Continuous Improvement</h5>
+                        <p class="mb-0">Continuously improving our processes, employee skills, and technologies for enhanced productivity and reliability.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start mb-4">
+                    <div class="btn-square bg-light rounded-circle text-primary me-3 flex-shrink-0">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <div>
+                        <h5>Safe Environment</h5>
+                        <p class="mb-0">Maintaining a safe, sustainable, and quality-driven work environment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Objectives End -->
+
+
+<!-- Quality Note Start -->
+<div class="container-fluid bg-primary py-5 wow fadeInUp" data-wow-delay="0.1s" style="margin: 3rem 0;">
+    <div class="container py-3">
+        <div class="row align-items-center">
+            <div class="col-md-2 text-center text-md-start mb-3 mb-md-0">
+                <i class="fa fa-certificate fa-4x text-white"></i>
+            </div>
+            <div class="col-md-10">
+                <h4 class="text-white mb-3">Quality Note</h4>
+                <p class="text-white mb-0 fs-5">All precast elements are manufactured under controlled quality standards and can be customized as per project requirements.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Quality Note End -->
+
+<!-- Service Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h5 class="text-primary fw-bold text-uppercase mb-2">Our Work</h5>
+            <h1 class="display-5 section-title">Our Services</h1>
+        </div>
+        <div class="row g-4">
+            {% for item in services|slice:":3" %}
+            <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="service-item">
+                    <div class="overflow-hidden" style="height: 250px;">
+                        {% if item.image %}
+                        <img class="img-fluid w-100 h-100" src="{{ item.image.url }}" style="object-fit: cover;" alt="{{ item.title }}">
+                        {% else %}
+                        <img class="img-fluid w-100 h-100" src="{% static 'woody/img/service-1.jpg' %}" style="object-fit: cover;" alt="">
+                        {% endif %}
+                    </div>
+                    <div class="p-4 text-center border border-5 border-light border-top-0">
+                        <h4 class="mb-3">{{ item.title }}</h4>
+                        <p>{{ item.description|striptags|truncatewords:15 }}</p>
+                        <a class="fw-medium" href="{% url 'service_detail' item.slug %}">View Service<i class="fa fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.1s">
+            <a href="{% url 'ServicesPage' %}" class="btn btn-primary py-3 px-5 rounded-pill">See More Services</a>
+        </div>
+    </div>
+</div>
+<!-- Service End -->
+
+
+
+
+
+<!-- Projects Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h5 class="text-primary fw-bold text-uppercase mb-2">Portfolio</h5>
+            <h1 class="display-5 section-title">Our Projects</h1>
+        </div>
+        <div class="row g-4 portfolio-container">
+            {% for item in projects|slice:":3" %}
+            <div class="col-lg-4 col-md-6 portfolio-item wow fadeInUp" data-wow-delay="0.1s">
+                <div class="rounded overflow-hidden">
+                    <div class="position-relative overflow-hidden" style="height: 300px;">
+                        <img class="img-fluid w-100 h-100" src="{{ item.primary_image.url }}" style="object-fit: cover;" alt="{{ item.project_title }}">
+                        <div class="portfolio-overlay">
+                            <a class="btn btn-square btn-outline-light mx-1" href="{{ item.primary_image.url }}" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                            <a class="btn btn-square btn-outline-light mx-1" href="{% url 'project_detail' item.slug %}"><i class="fa fa-link"></i></a>
+                        </div>
+                    </div>
+                    <div class="border border-5 border-light border-top-0 p-4">
+                        <p class="text-primary fw-medium mb-2">{{ item.project_category }}</p>
+                        <h5 class="lh-base mb-0">{{ item.project_title }}</h5>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.1s">
+            <a href="{% url 'Projects_' %}" class="btn btn-primary py-3 px-5 rounded-pill">See More Projects</a>
+        </div>
+    </div>
+</div>
+<!-- Projects End -->
+
+
+<!-- Quote Start -->
+<div class="container-fluid bg-light overflow-hidden my-5 px-lg-0">
+    <div class="container quote px-lg-0">
+        <div class="row g-0 mx-lg-0">
+            <div class="col-lg-4 ps-lg-0" style="min-height: 200px;">
+                <div class="position-relative h-100">
+                    <img class="position-absolute img-fluid w-100 h-100" src="{% static 'woody/img/quote.jpg' %}" style="object-fit: cover;" alt="">
+                </div>
+            </div>
+            <div class="col-lg-8 quote-text py-2 wow fadeIn" data-wow-delay="0.5s">
+                <div class="p-lg-2 ps-lg-5 pe-lg-0">
+                    <div class="text-start mb-4">
+                        <h5 class="text-primary fw-bold text-uppercase mb-2">Get Started</h5>
+                        <h1 class="display-5 section-title">Free Quote</h1>
+                    </div>
+                    <form action="{% url 'Contact' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <input type="text" name="name" class="form-control border-0" placeholder="Your Name" style="height: 55px;" required>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="text" name="phone" class="form-control border-0" placeholder="Your Phone" style="height: 55px;" required>
+                            </div>
+                            <div class="col-12">
+                                <input type="text" name="subject" class="form-control border-0" placeholder="Subject" style="height: 55px;" required>
+                            </div>
+                            <div class="col-12">
+                                <textarea name="message" class="form-control border-0" placeholder="Project Details / Special Note" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3" type="submit">Submit Request</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Quote End -->
+{% endblock %}
