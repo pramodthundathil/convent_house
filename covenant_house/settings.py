@@ -179,9 +179,9 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'convent_house',
-        'USER': 'postgres',
+        'USER': 'convent_house_user',
         'PORT': 5432,
-        'PASSWORD': 1234,
+        'PASSWORD': "1234@qwer",
         'HOST': 'Localhost'
     }
 }
