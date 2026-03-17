@@ -255,7 +255,13 @@
         <div class="col-md-6">
             <div class="images">
                 <div class="image mb-5">
+                    {% if project.primary_image %}
                     <img id="primaryImage" class="wow fadeInLeft" src="{{project.primary_image.url}}" alt="">
+                    {% else %}
+                    <div class="bg-light d-flex align-items-center justify-content-center w-100" style="height: 300px;">
+                        <i class="fa fa-image fa-4x text-muted"></i>
+                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -273,9 +279,15 @@
 
             <h4 class="mt-4">Plans</h4>
             <div class="d-flex fleximages mb-4 thumbnail-gallery" style="justify-content: space-evenly; flex-wrap: wrap;">
+                {% if project.primary_image %}
                 <img src="{{project.primary_image.url}}" class="img-thumbnail wow fadeInUp" style="object-fit: contain;" alt="">
+                {% endif %}
+                {% if project.plan_image_1 %}
                 <img src="{{project.plan_image_1.url}}" class="img-thumbnail wow fadeInUp" style="object-fit: contain;" alt="">
+                {% endif %}
+                {% if project.plan_image_2 %}
                 <img src="{{project.plan_image_2.url}}" class="img-thumbnail wow fadeInUp" style="object-fit: contain;" alt="">
+                {% endif %}
             </div>
             <div class="conatiner">
                 <h6>Client: {{project.client}}</h6>

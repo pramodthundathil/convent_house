@@ -51,24 +51,30 @@
                         <th>Primary Image</th>
                         <td>
                             <input type="file" class="form-control" name="primary_image">
+                            {% if project.primary_image %}
                             <img src="{{ project.primary_image.url }}" class="img-thumbnail mt-2" alt="Primary Image"
                                 style="width: 100px;">
+                            {% endif %}
                         </td>
                     </tr>
                     <tr>
                         <th>Plan Image 1</th>
                         <td>
                             <input type="file" class="form-control" name="plan_image_1">
+                            {% if project.plan_image_1 %}
                             <img src="{{ project.plan_image_1.url }}" class="img-thumbnail mt-2" alt="Plan Image 1"
                                 style="width: 100px;">
+                            {% endif %}
                         </td>
                     </tr>
                     <tr>
                         <th>Plan Image 2</th>
                         <td>
                             <input type="file" class="form-control" name="plan_image_2">
+                            {% if project.plan_image_2 %}
                             <img src="{{ project.plan_image_2.url }}" class="img-thumbnail mt-2" alt="Plan Image 2"
                                 style="width: 100px;">
+                            {% endif %}
                         </td>
                     </tr>
                     <tr>
@@ -156,7 +162,9 @@
             <div class="imagegallery mt-5">
                 {% for item in project.gallery_images.all %}
                 <div class="image-items">
+                    {% if item.file_path %}
                     <img src="{{item.file_path.url}}" width="200px" alt="">
+                    {% endif %}
                     <h6 class="text-primary mt-3">{{item.title}}</h6>
                     <a href="{%url 'PhotodeleteFromProject' project.id item.id %}"
                         onclick="return confirm('Are you want to delete this Image from Project ?')" class="text-danger"

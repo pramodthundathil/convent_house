@@ -97,13 +97,27 @@ class ProjectPictures(models.Model):
 class GalleryImages(models.Model):
     title = models.CharField(max_length=50)
     image = models.FileField(upload_to="galleryimages")
-    category = models.CharField(max_length=20, choices=(("Architecture","Architecture"),("Interior","Interior"),("Ongoingworks","Ongoingworks"),("Other","Other")))
+    CATEGORY_CHOICES = (
+        ("Completed Projects Photos", "Completed Projects Photos"),
+        ("Approvals & Certifications", "Approvals & Certifications"),
+        ("Facility Photos", "Facility Photos"),
+        ("Team Photos", "Team Photos"),
+        ("Other", "Other")
+    )
+    category = models.CharField(max_length=100, choices=CATEGORY_CHOICES)
     date = models.DateField(auto_now_add=True)
 
 class TestimonialVideos(models.Model):
     client = models.CharField(max_length=50)
     video = models.FileField(upload_to="testimonial_videos")
-    category = models.CharField(max_length=20, choices=(("Architecture","Architecture"),("Interior","Interior"),("Ongoingworks","Ongoingworks"),("Other","Other")),default="Other")
+    CATEGORY_CHOICES = (
+        ("Completed Projects Photos", "Completed Projects Photos"),
+        ("Approvals & Certifications", "Approvals & Certifications"),
+        ("Facility Photos", "Facility Photos"),
+        ("Team Photos", "Team Photos"),
+        ("Other", "Other")
+    )
+    category = models.CharField(max_length=100, choices=CATEGORY_CHOICES, default="Other")
     date = models.DateField(auto_now_add=True)
 
 

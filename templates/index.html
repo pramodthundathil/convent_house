@@ -450,9 +450,17 @@
             <div class="col-lg-4 col-md-6 portfolio-item wow fadeInUp" data-wow-delay="0.1s">
                 <div class="rounded overflow-hidden">
                     <div class="position-relative overflow-hidden" style="height: 300px;">
+                        {% if item.primary_image %}
                         <img class="img-fluid w-100 h-100" src="{{ item.primary_image.url }}" style="object-fit: cover;" alt="{{ item.project_title }}">
+                        {% else %}
+                        <div class="bg-light d-flex align-items-center justify-content-center w-100 h-100">
+                            <i class="fa fa-image fa-3x text-muted"></i>
+                        </div>
+                        {% endif %}
                         <div class="portfolio-overlay">
+                            {% if item.primary_image %}
                             <a class="btn btn-square btn-outline-light mx-1" href="{{ item.primary_image.url }}" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                            {% endif %}
                             <a class="btn btn-square btn-outline-light mx-1" href="{% url 'project_detail' item.slug %}"><i class="fa fa-link"></i></a>
                         </div>
                     </div>

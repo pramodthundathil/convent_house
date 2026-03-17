@@ -64,9 +64,10 @@ def page_detail(request, slug):
     if slug == 'gallery' or page.page_type == 'gallery':
         from .models import GalleryImages
         context.update({
-            "architecture": GalleryImages.objects.filter(category="Architecture").order_by("-id"),
-            "interior": GalleryImages.objects.filter(category="Interior").order_by("-id"),
-            "ongoingworks": GalleryImages.objects.filter(category="Ongoingworks").order_by("-id"),
+            "completed_projects": GalleryImages.objects.filter(category="Completed Projects Photos").order_by("-id"),
+            "approvals": GalleryImages.objects.filter(category="Approvals & Certifications").order_by("-id"),
+            "facility": GalleryImages.objects.filter(category="Facility Photos").order_by("-id"),
+            "team": GalleryImages.objects.filter(category="Team Photos").order_by("-id"),
             "other": GalleryImages.objects.filter(category="Other").order_by("-id")
         })
 
@@ -125,47 +126,27 @@ def Contact(request):
     return render(request,"contact.html")
 
 def Gallery(request):
-    architecture = GalleryImages.objects.filter(category = "Architecture").order_by("-id")
-    interior = GalleryImages.objects.filter(category = "Interior").order_by("-id")
-    ongoingworks = GalleryImages.objects.filter(category = "Ongoingworks").order_by("-id")
-    other = GalleryImages.objects.filter(category = "Other").order_by("-id")
+    completed_projects = GalleryImages.objects.filter(category="Completed Projects Photos").order_by("-id")
+    approvals = GalleryImages.objects.filter(category="Approvals & Certifications").order_by("-id")
+    facility = GalleryImages.objects.filter(category="Facility Photos").order_by("-id")
+    team = GalleryImages.objects.filter(category="Team Photos").order_by("-id")
+    other = GalleryImages.objects.filter(category="Other").order_by("-id")
 
     context ={
-       "architecture":architecture,
-       "interior":interior,
-       "ongoingworks":ongoingworks,
-       "other":other
+       "completed_projects": completed_projects,
+       "approvals": approvals,
+       "facility": facility,
+       "team": team,
+       "other": other
     }
     return render(request,"gallery.html",context)
 
 
 def Gallery_interior(request):
-    architecture = GalleryImages.objects.filter(category = "Architecture").order_by("-id")
-    interior = GalleryImages.objects.filter(category = "Interior").order_by("-id")
-    ongoingworks = GalleryImages.objects.filter(category = "Ongoingworks").order_by("-id")
-    other = GalleryImages.objects.filter(category = "Other").order_by("-id")
-
-    context ={
-       "architecture":architecture,
-       "interior":interior,
-       "ongoingworks":ongoingworks,
-       "other":other
-    }
-    return render(request,"gallery_interior.html",context)
+    return redirect("Gallery")
 
 def Gallery_ongoing(request):
-    architecture = GalleryImages.objects.filter(category = "Architecture").order_by("-id")
-    interior = GalleryImages.objects.filter(category = "Interior").order_by("-id")
-    ongoingworks = GalleryImages.objects.filter(category = "Ongoingworks").order_by("-id")
-    other = GalleryImages.objects.filter(category = "Other").order_by("-id")
-
-    context ={
-       "architecture":architecture,
-       "interior":interior,
-       "ongoingworks":ongoingworks,
-       "other":other
-    }
-    return render(request,"gallery_ongoing.html",context)
+    return redirect("Gallery")
 
 def project_detail(request, slug):
     project = get_object_or_404(Projects, slug=slug)

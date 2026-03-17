@@ -75,7 +75,8 @@
     .gallery-item img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
+        background-color: #f8f9fa;
     }
 
     .gallery-overlay {
@@ -133,13 +134,16 @@
             <div class="col-12 text-center mb-5">
                 <ul class="nav nav-tabs border-0 justify-content-center" id="galleryTab" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="architecture-tab" data-bs-toggle="tab" data-bs-target="#architecture" type="button" role="tab">Architecture</button>
+                        <button class="nav-link active" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed" type="button" role="tab">Completed Projects</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="interior-tab" data-bs-toggle="tab" data-bs-target="#interior" type="button" role="tab">Interior</button>
+                        <button class="nav-link" id="approvals-tab" data-bs-toggle="tab" data-bs-target="#approvals" type="button" role="tab">Approvals & Certifications</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="ongoing-tab" data-bs-toggle="tab" data-bs-target="#ongoing" type="button" role="tab">Ongoing Works</button>
+                        <button class="nav-link" id="facility-tab" data-bs-toggle="tab" data-bs-target="#facility" type="button" role="tab">Facility Photos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="team-tab" data-bs-toggle="tab" data-bs-target="#team" type="button" role="tab">Team Photos</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="other-tab" data-bs-toggle="tab" data-bs-target="#other" type="button" role="tab">Other</button>
@@ -150,16 +154,22 @@
 
         <!-- Tab Content -->
         <div class="tab-content" id="galleryTabContent">
-            <!-- Architecture -->
-            <div class="tab-pane fade show active" id="architecture" role="tabpanel">
+            <!-- Completed Projects -->
+            <div class="tab-pane fade show active" id="completed" role="tabpanel">
                 <div class="row g-4">
-                    {% for item in architecture %}
+                    {% for item in completed_projects %}
                     <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
                         <div class="gallery-item">
+                            {% if item.image %}
                             <img src="{{ item.image.url }}" alt="{{ item.title }}">
                             <div class="gallery-overlay">
-                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-arch"><i class="fa fa-eye"></i></a>
+                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-completed"><i class="fa fa-eye"></i></a>
                             </div>
+                            {% else %}
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100">
+                                <i class="fa fa-image fa-3x text-muted"></i>
+                            </div>
+                            {% endif %}
                         </div>
                     </div>
                     {% empty %}
@@ -168,16 +178,22 @@
                 </div>
             </div>
 
-            <!-- Interior -->
-            <div class="tab-pane fade" id="interior" role="tabpanel">
+            <!-- Approvals -->
+            <div class="tab-pane fade" id="approvals" role="tabpanel">
                 <div class="row g-4">
-                    {% for item in interior %}
+                    {% for item in approvals %}
                     <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
                         <div class="gallery-item">
+                            {% if item.image %}
                             <img src="{{ item.image.url }}" alt="{{ item.title }}">
                             <div class="gallery-overlay">
-                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-interior"><i class="fa fa-eye"></i></a>
+                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-approvals"><i class="fa fa-eye"></i></a>
                             </div>
+                            {% else %}
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100">
+                                <i class="fa fa-image fa-3x text-muted"></i>
+                            </div>
+                            {% endif %}
                         </div>
                     </div>
                     {% empty %}
@@ -186,16 +202,46 @@
                 </div>
             </div>
 
-            <!-- Ongoing -->
-            <div class="tab-pane fade" id="ongoing" role="tabpanel">
+            <!-- Facility -->
+            <div class="tab-pane fade" id="facility" role="tabpanel">
                 <div class="row g-4">
-                    {% for item in ongoingworks %}
+                    {% for item in facility %}
                     <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
                         <div class="gallery-item">
+                            {% if item.image %}
                             <img src="{{ item.image.url }}" alt="{{ item.title }}">
                             <div class="gallery-overlay">
-                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-ongoing"><i class="fa fa-eye"></i></a>
+                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-facility"><i class="fa fa-eye"></i></a>
                             </div>
+                            {% else %}
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100">
+                                <i class="fa fa-image fa-3x text-muted"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center text-muted">No images found in this category.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Team -->
+            <div class="tab-pane fade" id="team" role="tabpanel">
+                <div class="row g-4">
+                    {% for item in team %}
+                    <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="gallery-item">
+                            {% if item.image %}
+                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                            <div class="gallery-overlay">
+                                <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-team"><i class="fa fa-eye"></i></a>
+                            </div>
+                            {% else %}
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100">
+                                <i class="fa fa-image fa-3x text-muted"></i>
+                            </div>
+                            {% endif %}
                         </div>
                     </div>
                     {% empty %}
@@ -210,10 +256,16 @@
                     {% for item in other %}
                     <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
                         <div class="gallery-item">
+                            {% if item.image %}
                             <img src="{{ item.image.url }}" alt="{{ item.title }}">
                             <div class="gallery-overlay">
                                 <a class="btn btn-square btn-outline-light" href="{{ item.image.url }}" data-lightbox="gallery-other"><i class="fa fa-eye"></i></a>
                             </div>
+                            {% else %}
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100">
+                                <i class="fa fa-image fa-3x text-muted"></i>
+                            </div>
+                            {% endif %}
                         </div>
                     </div>
                     {% empty %}

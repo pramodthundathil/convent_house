@@ -55,9 +55,10 @@
                                         <select class="form-select" id="project_category" name="gallery_category"
                                             required>
                                             <option value="" selected disabled>--------------------------------</option>
-                                            <option value="Architecture">Architecture</option>
-                                            <option value="Interior">Interior</option>
-                                            <option value="Ongoingworks">Ongoingworks</option>
+                                            <option value="Completed Projects Photos">Completed Projects Photos</option>
+                                            <option value="Approvals & Certifications">Approvals & Certifications</option>
+                                            <option value="Facility Photos">Facility Photos</option>
+                                            <option value="Team Photos">Team Photos</option>
                                             <option value="Other">Other</option>
 
                                         </select>
@@ -83,7 +84,13 @@
                 <div class="card-body p-4" style="display: flex;flex-wrap: wrap; align-items: baseline;">
                     {% for item in pictures %}
                     <div class="images">
+                        {% if item.image %}
                         <img src="{{item.image.url}}" width="200px" style="height: auto; aspect-ratio: 16 / 9;" alt="">
+                        {% else %}
+                        <div class="bg-light d-flex align-items-center justify-content-center" style="width: 200px; height: 112px;">
+                            <i class="bi bi-image text-muted"></i>
+                        </div>
+                        {% endif %}
                         <h4 class="text-secondary">{{item.title}}</h4>
                         <a href="{%url 'DeleteGalleryImage' item.id%}" onclick="return confirm('Are you want to delete this Image Permanently ?')"
                             class="text-danger" style="font-size: 20px !important;">

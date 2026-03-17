@@ -97,7 +97,13 @@
         <div class="row g-5">
             <div class="col-lg-8 wow fadeInUp" data-wow-delay="0.1s">
                 <div class="blog-img-container">
+                    {% if blog.image %}
                     <img class="img-fluid w-100" src="{{ blog.image.url }}" alt="{{ blog.blogtitle }}">
+                    {% else %}
+                    <div class="bg-light d-flex align-items-center justify-content-center py-5">
+                        <i class="fa fa-image fa-5x text-muted"></i>
+                    </div>
+                    {% endif %}
                 </div>
                 <div class="d-flex align-items-center mb-4">
                     <div class="d-flex align-items-center me-4">

@@ -139,7 +139,11 @@
             <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
                 <div class="blog-item">
                     <div class="blog-img">
+                        {% if item.image %}
                         <img src="{{ item.image.url }}" alt="{{ item.blogtitle }}">
+                        {% else %}
+                        <img src="{% static 'woody/img/carousel-1.jpg' %}" alt="{{ item.blogtitle }}">
+                        {% endif %}
                         <div class="blog-overlay">
                             <a class="btn btn-square btn-outline-light" href="{% url 'BlogSingle' item.id %}"><i class="fa fa-link"></i></a>
                         </div>

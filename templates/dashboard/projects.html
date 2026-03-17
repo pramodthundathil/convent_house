@@ -31,7 +31,13 @@
                         {% for item in projects %}
                         <tr>
                             <td>
+                                {% if item.primary_image %}
                                 <img src="{{item.primary_image.url}}" width="150px" alt="">
+                                {% else %}
+                                <div class="bg-light d-flex align-items-center justify-content-center" style="width: 150px; height: 100px;">
+                                    <i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
+                                </div>
+                                {% endif %}
                             </td>
                             <td>{{item.project_title}}</td>
                             <td>{{item.order}}</td>
