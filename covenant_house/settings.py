@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-7%qj27^id%7z+hqstsx8pyw!+rtf=p%idnxmx0$kw*^$*8bt)-'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ["*"]
 
@@ -179,9 +179,9 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'convent_house',
-        'USER': 'convent_house_user',
+        'USER': 'postgres',
         'PORT': 5432,
-        'PASSWORD': "1234@qwer",
+        'PASSWORD': 1234,
         'HOST': 'Localhost'
     }
 }
