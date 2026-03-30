@@ -107,36 +107,40 @@
             </div>
 
             <!-- Right Column: Image & Quick Contact -->
-            <div class="col-lg-5 wow fadeIn" data-wow-delay="0.5s">
-                <!-- Primary Image -->
-                <div class="position-relative bg-white border rounded p-2 shadow-sm mb-4" style="min-height: 250px; display: flex; align-items: center; justify-content: center;">
-                    {% if service.image %}
-                    <img class="img-fluid w-100 rounded" src="{{ service.image.url }}" style="max-height: 400px; object-fit: contain;" alt="{{ service.title }}">
-                    {% else %}
-                    <div class="bg-light d-flex align-items-center justify-content-center w-100 h-100" style="min-height: 250px;">
-                        <i class="fa fa-cogs fa-4x text-secondary"></i>
+            <div class="col-lg-5">
+                <!-- Primary Image as Animated Blob -->
+                <div class="blob-item mb-5 wow zoomIn" data-wow-delay="0.3s" style="height: auto;">
+                    <div class="blob-wrapper" style="max-width: 380px;">
+                        {% if service.image %}
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                        {% else %}
+                        <div class="d-flex align-items-center justify-content-center w-100 h-100" style="background: var(--primary);">
+                            <i class="fa fa-cogs fa-5x text-white opacity-50"></i>
+                        </div>
+                        {% endif %}
                     </div>
-                    {% endif %}
                 </div>
 
                 <!-- Quick Action Box -->
-                <div class="bg-primary rounded p-4 text-center wow zoomIn" data-wow-delay="0.3s">
+                <div class="bg-primary rounded p-4 text-center wow slideInUp" data-wow-delay="0.5s" style="box-shadow: 0 15px 30px rgba(171, 116, 66, 0.2); border-radius: 20px !important;">
                     <h4 class="text-white mb-4">Need More Info?</h4>
                     <p class="text-white mb-4">Contact our experts today for a detailed consultation regarding your specific project requirements.</p>
-                    <a href="{% url 'Contact' %}" class="btn btn-light py-3 px-5">Enquire Now</a>
+                    <a href="{% url 'Contact' %}" class="btn btn-light py-3 px-5 rounded-pill shadow-sm">Enquire Now</a>
                 </div>
 
                 <!-- Small Gallery if exists -->
                 {% if service.gallery_images.all %}
-                <div class="mt-4">
-                    <h5 class="mb-3 border-bottom pb-2">Related Photos</h5>
-                    <div class="row g-2">
+                <div class="mt-5 wow fadeInUp" data-wow-delay="0.7s">
+                    <h5 class="mb-4 position-relative d-inline-block pb-2">Related Photos
+                        <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: var(--primary);"></span>
+                    </h5>
+                    <div class="row g-3">
                         {% for image in service.gallery_images.all|slice:":4" %}
-                        <div class="col-6">
-                            <div class="rounded overflow-hidden position-relative" style="height: 100px;">
+                        <div class="col-6 wow zoomIn" data-wow-delay="{{ forloop.counter0|add:0.8 }}s">
+                            <div class="rounded overflow-hidden position-relative shadow-sm" style="height: 120px; transition: 0.5s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
                                 <img class="img-fluid w-100 h-100" src="{{ image.file_path.url }}" style="object-fit: cover;" alt="">
-                                <div class="portfolio-overlay">
-                                    <a class="btn btn-square btn-outline-light btn-sm" href="{{ image.file_path.url }}" data-lightbox="service-gallery"><i class="fa fa-eye"></i></a>
+                                <div class="portfolio-overlay" style="position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(53, 53, 53, .7); display:flex; align-items:center; justify-content:center; opacity:0; transition:0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0'">
+                                    <a class="btn btn-square btn-outline-light btn-sm rounded-circle" href="{{ image.file_path.url }}" data-lightbox="service-gallery"><i class="fa fa-eye"></i></a>
                                 </div>
                             </div>
                         </div>
